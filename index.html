@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEMEC FLOW</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div id="loginTela" class="login-container">
+  <div class="login-card">
+    <h1>SEMEC FLOW</h1>
+    <p>Sistema Interno de Demandas</p>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="senha" placeholder="Senha">
+
+    <button onclick="login()">Entrar</button>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+
+<div class="container">
+
+<header>
+  <div>
+    <span class="mini">SEMEC FLOW</span>
+    <h1>Painel de Demandas</h1>
+    <p>Organização interna da SEMEC</p>
+  </div>
+
+  <button onclick="logout()">Sair</button>
+</header>
+
+<section class="dashboard">
+  <div class="card">
+    <h2 id="totalUrgente">0</h2>
+    <span>Urgentes</span>
+  </div>
+
+  <div class="card atraso">
+    <h2 id="totalAtrasadas">0</h2>
+    <span>Atrasadas</span>
+  </div>
+
+  <div class="card">
+    <h2 id="totalConcluidas">0</h2>
+    <span>Concluídas</span>
+  </div>
+</section>
+
+<section class="formulario">
+  <h2>Nova Demanda</h2>
+
+  <input type="text" id="titulo" placeholder="Título da demanda">
+
+  <textarea id="descricao" placeholder="Descrição"></textarea>
+
+  <div class="linha">
+    <input type="text" id="responsavel" placeholder="Responsável">
+
+    <input type="date" id="prazo">
+
+    <select id="prioridade">
+      <option value="urgente">🔴 Urgente</option>
+      <option value="importante">🟡 Importante</option>
+      <option value="depois">🔵 Depois</option>
+    </select>
+  </div>
+
+  <button onclick="adicionar()">Adicionar Demanda</button>
+</section>
+
+<section class="filtros">
+  <input type="text" id="busca" placeholder="Pesquisar..." onkeyup="carregar()">
+</section>
+
+<section id="lista"></section>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
